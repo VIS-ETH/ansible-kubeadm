@@ -28,7 +28,7 @@
   ansible.builtin.dpkg_selections:
     name: "{{ item }}"
     selection: hold
-  with_items:
+  loop:
     - kubeadm
     - kubelet
     - kubectl
@@ -51,7 +51,7 @@
     value: 1
     reload: true
     sysctl_file: /etc/sysctl.d/90-ansible-kubeadm.conf
-  with_items:
+  loop:
     - net.bridge.bridge-nf-call-iptables
     - net.bridge.bridge-nf-call-ip6tables
     - net.ipv4.ip_forward
@@ -64,7 +64,7 @@
     value: "{{ item.value }}"
     reload: true
     sysctl_file: /etc/sysctl.d/50-ansible-alloy.conf
-  with_items:
+  loop:
     - name: fs.inotify.max_user_watches
       value: 10485760 # default: 328588
     - name: fs.inotify.max_user_instances
